@@ -40,7 +40,7 @@ header,main,#panel>*{max-width:760px;margin-left:auto;margin-right:auto}#panel>*
 header{border-left:0}
 .i{font-size:calc(16px*var(--z))}.i small{font-size:.85em}#opts label{font-size:calc(15px*var(--z))}
 input,select,button,.m{font-size:calc(16px*var(--z))!important}#act button,#moms button,#n{font-size:calc(13px*var(--z))!important}
-#fl,#zm,#zp,#th{flex:none;min-width:38px;padding:8px 4px}
+#fl,#zm,#zp,#th,#cp{flex:none;min-width:38px;padding:8px 4px}
 
 :root{--bg:#0e0e15;--card:#1b1b27;--line:#ffffff0f;--bd:#ffffff17;--fg:#f4f4f8;--dim:#9a9aac;--on:#2b1624;--ac:#ff2d78;--panel:#15151f}
 :root.light{--bg:#f6f6f9;--card:#fff;--panel:#fff;--line:#00000010;--bd:#0000001c;--fg:#15151c;--dim:#62626f;--on:#ffe4ee}
@@ -78,13 +78,26 @@ main{background:var(--panel);border:1px solid var(--line);border-radius:16px;ove
 #bar button{border-radius:999px;width:44px;height:44px;padding:0}#bar button#bpp{background:var(--fg);color:var(--bg);border:0}#bar button#bq{width:auto;padding:0 14px;border-radius:12px}
 #pos{background:var(--card);border-color:var(--bd);color:var(--dim)}
 #qb,#tf{white-space:nowrap}
+@media(max-width:500px){#qb{display:none}}
+/* vista compacta */
+.compact header{padding:6px 8px 2px}.compact #q{padding:7px 40px 7px 10px}.compact .f{gap:5px;margin-top:5px}
+.compact header button{padding-top:5px;padding-bottom:5px}.compact #zm,.compact #zp{display:none}.compact #n{margin-top:4px}
+.compact .r{padding:3px 6px;gap:5px;contain-intrinsic-height:42px}
+.compact .i{font-size:calc(14px*var(--z));line-height:1.25}.compact .i small{font-size:.82em}
+.compact .r button.p{width:34px;height:34px;border-radius:6px}.compact .p span{width:18px;height:18px;margin:8px}.compact .p span svg{width:9px;height:9px}
+.compact .r button.h,.compact .r a.ext,.compact .now em,.compact .add em{display:none}
+.compact .r button.now,.compact .r button.add{width:34px;height:34px;padding:0;border-radius:8px}
+.compact #bar{padding:4px 8px calc(4px + env(safe-area-inset-bottom));gap:6px}.compact #bar img{width:32px;height:32px}
+.compact #bar button{width:34px;height:34px;min-width:34px}.compact #bar button#bq{width:auto;padding:0 8px}
+.compact #binfo{min-width:0;font-size:13px}
+.compact #pos{font-size:11px;padding:2px 10px}body.compact.hasbar #pos{bottom:calc(62px + env(safe-area-inset-bottom))}
 .r .in button.lk{display:inline;width:auto;height:auto;line-height:inherit;border-radius:0;background:none;border:0;padding:4px 0;margin-right:12px;color:var(--ac);font-size:inherit!important;text-decoration:underline}
 </style></head><body>
 <header>
 <div class="qw"><input id="q" type="search" placeholder="Canción, artista, 80s, 1999, techno…" autocomplete="off"><button id="qx" aria-label="Borrar búsqueda" hidden>✕</button></div>
 <div class="f" id="act"></div>
 <div class="f" id="moms"></div>
-<div class="f"><button id="tf">⚙︎ Filtros</button><button id="qb">▶ Cola (0)</button><button id="fl" aria-label="Mostrar en qué lista está cada canción">📁</button><button id="zm" aria-label="Letra más chica">A−</button><button id="zp" aria-label="Letra más grande">A+</button><button id="th" aria-label="Modo claro u oscuro">☀︎</button></div>
+<div class="f"><button id="tf">⚙︎ Filtros</button><button id="qb">▶ Cola (0)</button><button id="fl" aria-label="Mostrar en qué lista está cada canción">📁</button><button id="zm" aria-label="Letra más chica">A−</button><button id="zp" aria-label="Letra más grande">A+</button><button id="th" aria-label="Modo claro u oscuro">☀︎</button><button id="cp" aria-label="Vista compacta" title="Vista compacta">▤</button></div>
 <div id="adv" hidden>
 <div class="f"><button id="g" class="m"></button><button id="c" class="m"></button></div>
 <div class="f"><select id="d"></select><select id="l"><option value="">Idioma</option><option value="es">Español</option><option value="en">Inglés</option></select><select id="sort"><option value="artist">Artista A–Z</option><option value="title">Canción A–Z</option><option value="added">Agregadas recién</option><option value="views">Vistas: más → menos</option><option value="least">Vistas: menos → más</option><option value="new">Año: nuevas</option><option value="old">Año: antiguas</option><option value="fav">Favoritas primero</option><option value="mix">Al azar</option></select></div>
@@ -431,6 +444,9 @@ let showIn=false;try{showIn=localStorage.getItem('showin')==='1'}catch(e){}
 ico($('fl'),'folder');
 function lists_(){document.body.classList.toggle('showin',showIn);$('fl').className=showIn?'sel':''}
 $('fl').onclick=()=>{showIn=!showIn;try{localStorage.setItem('showin',showIn?'1':'0')}catch(e){}lists_();position()};
-lists_();look();loadApi();sort();load();st.paused=true;apply(st);render();drawBar();
+let compact=false;try{compact=localStorage.getItem('compact')==='1'}catch(e){}
+function dense(){document.body.classList.toggle('compact',compact);$('cp').className=compact?'sel':''}
+$('cp').onclick=()=>{compact=!compact;try{localStorage.setItem('compact',compact?'1':'0')}catch(e){}dense();position()};
+dense();lists_();look();loadApi();sort();load();st.paused=true;apply(st);render();drawBar();
 {const m=location.hash.match(/sala=([^&]+)/);let code='';try{code=m?decodeURIComponent(m[1]):localStorage.getItem('room')||''}catch(e){}if(code)join(code)}
 </script></body></html>
