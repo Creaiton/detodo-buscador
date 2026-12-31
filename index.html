@@ -102,7 +102,7 @@ main{background:var(--panel);border:1px solid var(--line);border-radius:16px;ove
 #qz .r{border:0;padding:6px 0}.chips{flex-wrap:wrap;gap:8px}
 .endrow{display:flex;gap:6px}.endrow .seg{flex:1;min-width:0}#qz .endrow button{font-size:calc(13px*var(--z))!important;padding:8px 6px;gap:4px}#player .endrow>button{flex:none;border-radius:22px;padding:8px 10px;height:44px}#player .endrow .seg button{flex:auto;padding:8px 4px}#qz .endrow svg{width:14px;height:14px}
 #player #foot button,#player .endrow button{white-space:nowrap}#player .endrow button{line-height:18px;height:36px}#foot svg{width:16px;height:16px}#foot button+button{border-left:1px solid var(--bd);border-radius:0;padding-left:8px}#player #foot button{font-size:calc(13px*var(--z))!important;padding-top:8px;padding-bottom:8px}#more summary{display:none}#foot{position:sticky;bottom:0;margin-top:auto!important;display:flex;justify-content:space-between;background:var(--bg);border-top:1px solid var(--bd);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:1}#foot button{border:0;background:none;color:var(--dim);font-size:14px;padding:8px 4px}#foot button:disabled{opacity:.4}
-#qz .qty{font-weight:400;font-size:14px;color:var(--dim)}#qz .qty input{width:64px;text-align:center;margin-left:6px;padding:4px}#qz .r.pick{cursor:pointer}#qz .r.pick:not(.on_) img,#qz .r.pick:not(.on_) .i{opacity:.45}#qz .r button.mark{width:30px;height:30px;border-radius:50%;line-height:28px;flex:none}#qz .r.on_ button.mark{background:var(--ac);border-color:var(--ac);color:#fff}#qz .endrow{margin-top:8px}#player #qz .endrow>button{height:40px}#player #qz .endrow>button.sel{flex:1}#qz .r[data-k]{touch-action:pan-y;user-select:none;-webkit-user-select:none}#qz .r[data-k] button{width:40px}
+#qz .qty{font-weight:400;font-size:14px;color:var(--dim)}#qz .qty input{width:64px;text-align:center;margin-left:6px;padding:4px}#qz .r.pick{cursor:pointer}#qz .r.pick:not(.on_) img,#qz .r.pick:not(.on_) .i{opacity:.45}#qz .r button.mark{width:30px;height:30px;border-radius:50%;line-height:28px;flex:none}#qz .r.on_ button.mark{background:var(--ac);border-color:var(--ac);color:#fff}#qz .endrow{margin-top:8px}#player #qz .endrow>button{height:40px}#player #prop .endrow>button.sel{flex:1}#qz .r[data-k]{touch-action:pan-y;user-select:none;-webkit-user-select:none}#qz .r[data-k] button{width:40px}
 #sheet{position:fixed;inset:0;z-index:4;background:#000a;display:flex;align-items:flex-end;justify-content:center;padding:12px}#sheet[hidden]{display:none}#sheet>div{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:env(safe-area-inset-bottom)}#sheet button{padding:14px}#sheet button[hidden]{display:none}#sala{margin-top:8px}#qz .more_{width:100%;margin-top:4px}#qz .hint{color:var(--dim);margin:4px 0}
 #qz .autoh{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border-top:1px solid var(--bd);padding-top:8px}#qz .autoh button{font-size:calc(13px*var(--z))!important;padding:4px 10px}#qz .r.auto .i{opacity:.65}#qz .r.auto button{width:40px}
 </style></head><body>
@@ -370,7 +370,7 @@ let pn=10,pkind='',prop=null,psel=new Set(),pmsg='';try{pn=+localStorage.getItem
 function propose(kind){pkind=kind;pmsg='';const c=S.map((_,i)=>i).filter(i=>free(i)&&S[i][6]&&S[i][10]!=='Set / mix'&&(kind==='rnd'||MOM[kind](S[i])));
  let ids;if(kind==='rnd'){shuffle(c);ids=c.slice(0,pn)}else ids=pick(c,s=>pop(s)+Math.random()*3,pn,[]);
  prop=ids.map(i=>key(S[i]));psel=new Set(prop);drawProp()}
-function drawProp(){const h=el('h4','','⚡ Proponer canciones'),lab=el('label','qty','Cuántas'),n=el('input');n.type='number';n.inputMode='numeric';n.min=1;n.max=100;n.value=pn;
+function drawProp(){const h=el('h4','','⚡ Armar una tanda'),lab=el('label','qty','Cuántas'),n=el('input');n.type='number';n.inputMode='numeric';n.min=1;n.max=100;n.value=pn;
  n.onchange=()=>{pn=Math.max(1,Math.min(100,Math.round(+n.value)||10));try{localStorage.setItem('pn',pn)}catch(e){}if(prop)propose(pkind);else n.value=pn};
  lab.append(n);h.append(lab);
  const chips_=el('div','chips');chips_.append(...[['rnd','🎲 Tómbola'],...Object.keys(MOM).map(m=>[m,m])].map(([k,t])=>{const b=el('button',prop&&pkind===k?'sel':'',t);b.onclick=()=>propose(k);return b}));
@@ -423,7 +423,7 @@ function drawPlayer(){
  const ages=el('select');[20,25,30,35,40,45,50,55,60].forEach(n=>ages.add(new Option('~'+n+' años',n)));ages.value=st.age||40;ages.onchange=()=>op(d=>{d.age=+ages.value});
  const ctx=el('span','pills');ctx.append(ocs,ages);
  const rec=(index.has(now)?nextTwo(index.get(now)):[]).map(([label,o])=>{const s=S[o.i],r=el('div','r'),info=el('div','i'),go=ico(el('button','act sel'),'play'),add=ico(el('button','act'),queue.includes(key(s))?'check':'plus'),img=el('img');
-  if(s[6])img.src='https://i.ytimg.com/vi/'+s[6]+'/default.jpg';img.alt='';img.hidden=!s[6];  info.append(el('div','',s[0]),el('small','',s[1]));r.title=label;
+  if(s[6])img.src='https://i.ytimg.com/vi/'+s[6]+'/default.jpg';img.alt='';img.hidden=!s[6];  info.append(el('div','',s[0]),el('small','',label+' · '+s[1]));
   go.title='Poner ahora';add.title='Agregar a la cola';go.ariaLabel=go.title;add.ariaLabel=add.title;go.onclick=()=>playNow(key(s));add.onclick=()=>askAdd([key(s)]);r.append(img,info,go,add);return r});const extra=[];
  const ids=queue.filter(k=>index.has(k)).map(k=>S[index.get(k)][6]).filter(Boolean);
  if(ids.length){const a=el('a','go','Abrir la cola en la app de YouTube');a.href='https://www.youtube.com/watch_videos?video_ids='+ids.slice(0,50).join(',');a.target='_blank';a.rel='noopener';extra.push(a)}
@@ -433,7 +433,7 @@ function drawPlayer(){
  else{if(undo)qb('↺ Deshacer',undoQ);if(rows.length)qb('Elegir',()=>{qmode=true;drawPlayer()})}
  qh.append(qa);
  const sub_=el('div','sub');sub_.append(el('span','','No están en la cola'),ctx);
- $('sig').replaceChildren(...(rec.length?[el('h4','','💡 Sugerencias'),sub_,...rec]:[]));
+ $('sig').replaceChildren(...(rec.length?[el('h4','','✨ Pegan con esta'),sub_,...rec]:[]));
  const shown=qall||qmode?rows:rows.slice(0,5);
  if(rows.length>5&&!qmode){const m=el('button','more_',qall?'Ver menos':'Ver las '+(rows.length-5)+' restantes');m.onclick=()=>{qall=!qall;drawPlayer()};shown.push(m)}
 
